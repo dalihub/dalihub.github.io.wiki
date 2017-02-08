@@ -212,14 +212,14 @@ Example using entry and exit transition for UNSELECTED
       {
         "UNSELECTED":
         {
-          "visuals:"
-          [
+          "visuals":
+          {
             "backgroundVisual":
              {
                "visualType":"IMAGE",
                "url":"backgroundUnSelected.png"
              }
-          ]
+          },
           "entryTransition":
           {
             "target":"backgroundVisual",
