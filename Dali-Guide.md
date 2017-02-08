@@ -1,3 +1,3 @@
 # Dali Guide
 
-[ResizePolicy](https://github.com/dalihub.github.io./)
+[Styling Controls ](https://github.com/dalihub.github.io/wiki/Test-Page)
