@@ -2,4 +2,4 @@
 
 [Styling Controls](https://github.com/dalihub/dalihub.github.io/wiki/Styling-Controls)
 
-[Rendering Demos](https://github.com/dalihub/dalihub.github.io/wiki/Rendering-Demos)
+[Rendering-API](https://github.com/dalihub/dalihub.github.io/wiki/DALi-Rendering-API-Overview)
