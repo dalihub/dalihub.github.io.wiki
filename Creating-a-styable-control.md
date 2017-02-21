@@ -31,9 +31,46 @@ my-control-impl.cpp
 
     DALI_DEVEL_PROPERTY_REGISTRATION( Toolkit, MyControl, "iconVisual", MAP, ICON_VISUAL  )
 
+### Creating Visuals and Registering
+
+There are two options to provide actual Visuals to the control, Using code and SetProperty or from the style sheet.
+
+For either of these 2 methods the control must be able to create the Visual from the given Property Map.
+
+Dali Toolkit provides a Visual Factory, passing the given Map to the VisualFactory::CreateVisual will return the Visual that matched the map.
+
+        Toolkit::VisualFactory visualFactory = Toolkit::VisualFactory::Get();
+        Property::Map *map = value.GetMap();
+        if( map && !map->Empty() )
+        {
+          iconVisual = visualFactory.CreateVisual( *map );
+        }
+
+After creating a Visual, it should be Registered.  This will Add it to the control and allow for features like automatic StageConnection and Disconnection behavior.
+
+        if ( iconVisual )
+        {
+          impl.RegisterVisual( index, iconVisual );
+        }
+
+index for the above is MyControl::Property::ICON_VISUAL
+
+## Using code to provide Visuals for MyControl 
+
+Below ICON_VISUAL is set to an Image with the url Logo-for-demo.png.  
+There are various ways to pass in the Property::Map but this one is longer but a good starting method.
+  
+    const char* ICON_IMAGE( "Logo-for-demo.png" );
+    
+    Property::Map iconMap;
+    iconMap.Add(Toolkit::Visual::Property::TYPE, Toolkit::Visual::IMAGE );
+    iconMap.Add(Toolkit::ImageVisual::Property::URL, ICON_IMAGE );
+    
+    myControl.SetProperty( Demo::ContentView::Property::ICON_VISUAL, iconMap );
+
 ## Using the style sheet to provide Visuals for MyControl.
 
-Now that the Visual is declared in the source code the style sheet can be used to supply the required Visual.
+The preferred way to provide Visuals is not in the code (as above) but via the style sheet, as shown below:
 
 Below we provide an PNG to be used as the iconVisual in MyControl
 
@@ -50,7 +87,7 @@ my-style.json
         {
          "iconVisual":{
           "visualType":"IMAGE",
-          "url":"{APPLICATION_RESOURCE_PATH}/images/Logo-for-dali.png"
+          "url":"{APPLICATION_RESOURCE_PATH}/images/Logo-for-demo.png"
           }
         }
       }
@@ -127,7 +164,7 @@ When the control moves from NORMAL to FOCUSED the Visuals are changed depending 
         {
           "visuals":
           {
-            "image":
+            "iconVisual":
             {
               "url":"{APPLICATION_RESOURCE_PATH}/images/demo-tile-texture.9.png",
             }
@@ -137,11 +174,10 @@ When the control moves from NORMAL to FOCUSED the Visuals are changed depending 
         {
           "visuals":
           {
-            "image":
+            "iconVisual":
             {
             }
           }
         }
       }
     }
-## Adding a transition to a Visuals with a style sheet 
