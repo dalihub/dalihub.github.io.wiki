@@ -31,8 +31,29 @@ my-control-impl.cpp
 
     DALI_DEVEL_PROPERTY_REGISTRATION( Toolkit, MyControl, "iconVisual", MAP, ICON_VISUAL  )
 
-
 ## Using the style sheet to provide Visuals for those defined in your control.
+
+Now that the Visual is declared in the source code the style sheet can be used to supply the required Visual.
+
+Below we provide an PNG to be used as the iconVisual in MyControl
+
+
+
+    {
+      "constants":
+      {
+        "STYLE_DIR":"{APPLICATION_RESOURCE_PATH}/style"
+      },
+      "styles":
+      {
+        MyControl":
+        {
+         "iconVisual":{
+          "visualType":"IMAGE",
+          "url":"{APPLICATION_RESOURCE_PATH}/images/Logo-for-dali.png"
+        }
+      }
+    }
 
 ## Adding Visuals to your control which change with NORMAL to FOCUSED states.
 
