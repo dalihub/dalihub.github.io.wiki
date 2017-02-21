@@ -77,17 +77,13 @@ Below we provide an PNG to be used as the iconVisual in MyControl
 my-style.json
 
     {
-      "constants":
-      {
-        "STYLE_DIR":"{APPLICATION_RESOURCE_PATH}/style"
-      },
       "styles":
       {
         MyControl":
         {
          "iconVisual":{
           "visualType":"IMAGE",
-          "url":"{APPLICATION_RESOURCE_PATH}/images/Logo-for-demo.png"
+          "url":"/images/Logo-for-demo.png"
           }
         }
       }
@@ -123,17 +119,13 @@ my-style.json
 
 
     {
-      "constants":
-      {
-        "STYLE_DIR":"{APPLICATION_RESOURCE_PATH}/style"
-      },
       "styles":
       {
         MyControl":
         {
          "iconVisual":{
             "visualType":"IMAGE",
-            "url":"{APPLICATION_RESOURCE_PATH}/images/Logo-for-dali.png"
+            "url":"/images/Logo-for-dali.png"
           },
          "nameVisual":{
             "visualType":"TEXT",
@@ -166,7 +158,7 @@ When the control moves from NORMAL to FOCUSED the Visuals are changed depending 
           {
             "iconVisual":
             {
-              "url":"{APPLICATION_RESOURCE_PATH}/images/demo-tile-texture.9.png",
+              "url":"/images/applicatin-icon-13.png"
             }
           }
         },
@@ -176,6 +168,7 @@ When the control moves from NORMAL to FOCUSED the Visuals are changed depending 
           {
             "iconVisual":
             {
+              "url":"/images/applicatin-icon-83.png"
             }
           }
         }
