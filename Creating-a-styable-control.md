@@ -31,13 +31,13 @@ my-control-impl.cpp
 
     DALI_DEVEL_PROPERTY_REGISTRATION( Toolkit, MyControl, "iconVisual", MAP, ICON_VISUAL  )
 
-## Using the style sheet to provide Visuals for those defined in your control.
+## Using the style sheet to provide Visuals for MyControl.
 
 Now that the Visual is declared in the source code the style sheet can be used to supply the required Visual.
 
 Below we provide an PNG to be used as the iconVisual in MyControl
 
-
+my-style.json
 
     {
       "constants":
@@ -51,9 +51,63 @@ Below we provide an PNG to be used as the iconVisual in MyControl
          "iconVisual":{
           "visualType":"IMAGE",
           "url":"{APPLICATION_RESOURCE_PATH}/images/Logo-for-dali.png"
+          }
         }
       }
     }
+If another Visual was defined in MyControl, for example some Text, another Property would be defined and another entry added to style sheet.
+
+my-control.h 
+
+    namespace Property
+    {
+      enum Type
+      {
+        /**
+         * @brief name "iconVisual", map
+         * @details Sets the icon visual in MyControl
+         */
+        ICON_VISUAL,
+
+         /**
+         * @brief name "nameVisual", map
+         * @details Sets the name visual in MyControl
+         */
+        NAME_VISUAL,
+      }
+    }
+
+my-control-impl.cpp
+
+    DALI_DEVEL_PROPERTY_REGISTRATION( Toolkit, MyControl, "iconVisual", MAP, ICON_VISUAL  )
+    DALI_DEVEL_PROPERTY_REGISTRATION( Toolkit, MyControl, "nameVisual", MAP, NAME_VISUAL  )
+
+my-style.json
+
+
+    {
+      "constants":
+      {
+        "STYLE_DIR":"{APPLICATION_RESOURCE_PATH}/style"
+      },
+      "styles":
+      {
+        MyControl":
+        {
+         "iconVisual":{
+            "visualType":"IMAGE",
+            "url":"{APPLICATION_RESOURCE_PATH}/images/Logo-for-dali.png"
+          },
+         "nameVisual":{
+            "visualType":"TEXT",
+            "text":"Start",
+            "pointSize":20,
+            "horizontalAlignment":"END",
+            "textColor":[1,1,1,1],
+          },
+        }
+      }
+     }
 
 ## Adding Visuals to your control which change with NORMAL to FOCUSED states.
 
