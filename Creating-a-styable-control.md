@@ -57,10 +57,10 @@ index for the above is MyControl::Property::ICON_VISUAL
 
 ## Using code to provide Visuals for MyControl 
 
-Below ICON_VISUAL is set to an Image with the url Logo-for-demo.png.  
+Below ICON_VISUAL is set to an Image with the url "application-icon-13.png".  
 There are various ways to pass in the Property::Map but this one is longer but a good starting method.
   
-    const char* ICON_IMAGE( "Logo-for-demo.png" );
+    const char* ICON_IMAGE( "application-icon-13.png" );
     
     Property::Map iconMap;
     iconMap.Add(Toolkit::Visual::Property::TYPE, Toolkit::Visual::IMAGE );
@@ -79,7 +79,7 @@ my-style.json
     {
       "styles":
       {
-        MyControl":
+        "MyControl":
         {
          "iconVisual":{
           "visualType":"IMAGE",
@@ -158,7 +158,7 @@ When the control moves from NORMAL to FOCUSED the Visuals are changed depending 
           {
             "iconVisual":
             {
-              "url":"/images/applicatin-icon-13.png"
+              "url":"/images/application-icon-13.png"
             }
           }
         },
@@ -168,7 +168,7 @@ When the control moves from NORMAL to FOCUSED the Visuals are changed depending 
           {
             "iconVisual":
             {
-              "url":"/images/applicatin-icon-83.png"
+              "url":"/images/application-icon-83.png"
             }
           }
         }
