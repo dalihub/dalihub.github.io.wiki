@@ -111,4 +111,37 @@ my-style.json
 
 ## Adding Visuals to your control which change with NORMAL to FOCUSED states.
 
+All Controls can have 3 states NORMAL, FOCUSED and DISABLED.
+
+The visuals defined above apply to all states but states can have their own exclusive Visuals.
+
+A set of Visuals can be provided for the NORMAL state and another set for the FOCUSED state.
+
+When the control moves from NORMAL to FOCUSED the Visuals are changed depending on what is defined in the style sheet.
+
+    "MyControl":
+    {
+      "states":
+      {
+        "NORMAL":
+        {
+          "visuals":
+          {
+            "image":
+            {
+              "url":"{APPLICATION_RESOURCE_PATH}/images/demo-tile-texture.9.png",
+            }
+          }
+        },
+        "FOCUSED":
+        {
+          "visuals":
+          {
+            "image":
+            {
+            }
+          }
+        }
+      }
+    }
 ## Adding a transition to a Visuals with a style sheet 
